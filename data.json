@@ -5,9 +5,9 @@
 ,{"x":"s","t":"2026-08-30","v":71850000,"u":0,"d":"Pencarran alokasi kedua"}
 ,{"x":"s","t":"2026-09-04","v":15000000,"u":1,"d":"Pencarran alokasi ketiga"}
 ,{"x":"s","t":"2026-09-15","v":74400000,"u":0,"d":"Pencarran alokasi ketiga"}
-
-
-
+,{"x":"s","t":"2026-10-02","v":14400000,"u":0,"d":"Pencairan alokasi keempat"}
+,{"x":"s","t":"2026-10-08","v":25000000,"u":0,"d":"Pencairan alokasi di luar RAB"}
+,{"x":"s","t":"2026-10-08","v":15000000,"u":1,"d":"Pencarran alokasi keempat"}
 
 
 
@@ -138,12 +138,12 @@
 ,{"x":"m","t":"2026-09-26","v":15002500,"c":2,"d":"Kompos Guano 3 Ton"}
 ,{"x":"m","t":"2026-09-28","v":1560000,"c":5,"d":"Biaya Angkut Pupuk 1000 karung"}
 ,{"x":"m","t":"2026-09-28","v":5750000,"c":2,"d":" pupuk kandang ayam 500 x 11.500"}
-
-
-
-
-
-
+,{"x":"m","t":"2026-09-30","v":3300000,"c":0,"d":"Plastik UV"}
+,{"x":"m","t":"2026-10-02","v":15000,"c":6,"d":"ADMIN BANK"}
+,{"x":"m","t":"2026-10-03","v":12500000,"c":1,"d":"Termin Ke Empat Pembuatam GH"}
+,{"x":"m","t":"2026-10-09","v":10000000,"c":6,"d":"Belanja Material Saung"}
+,{"x":"m","t":"2026-10-10","v":10002500,"c":6,"d":"Termin Pertama Pembuatan Saung pertama"}
+,{"x":"m","t":"2026-10-10","v":15000000,"c":3,"d":"Termin keempat bibit mawar"}
 
 
 
