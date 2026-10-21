@@ -8,8 +8,8 @@
 ,{"x":"s","t":"2026-10-02","v":14400000,"u":0,"d":"Pencairan alokasi keempat"}
 ,{"x":"s","t":"2026-10-08","v":25000000,"u":0,"d":"Pencairan alokasi di luar RAB"}
 ,{"x":"s","t":"2026-10-08","v":15000000,"u":1,"d":"Pencarran alokasi keempat"}
-
-
+,{"x":"s","t":"2026-10-17","v":13900000,"u":0,"d":"Pencairan alokasi kelima"}
+,{"x":"s","t":"2026-10-21","v":16133000,"u":0,"d":"Pencairan alokasi keenam"}
 
 
 
@@ -144,11 +144,11 @@
 ,{"x":"m","t":"2026-10-09","v":10000000,"c":6,"d":"Belanja Material Saung"}
 ,{"x":"m","t":"2026-10-10","v":10002500,"c":6,"d":"Termin Pertama Pembuatan Saung pertama"}
 ,{"x":"m","t":"2026-10-10","v":15000000,"c":3,"d":"Termin keempat bibit mawar"}
-
-
-
-
-
+,{"x":"m","t":"2026-10-16","v":3300000,"c":0,"d":"Plastik UV"}
+,{"x":"m","t":"2026-10-17","v":12500000,"c":1,"d":"Termin Ke lima Pembuatam GH"}
+,{"x":"m","t":"2026-10-21","v":6750000,"c":6,"d":"Peralatan kolam"}
+,{"x":"m","t":"2026-10-21","v":1910207,"c":6,"d":"Mesin Pompa"}
+,{"x":"m","t":"2026-10-21","v":7475293,"c":6,"d":"Petty Cash Pompa","pc":"PC4"}
 
 
 
