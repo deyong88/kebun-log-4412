@@ -232,7 +232,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--garis);
    ============================================================ */
 const PIN   = "4821";              // kosongkan ("") untuk buka tanpa kode
 const MULAI = "2026-08-03";        // Senin minggu ke-1 proyek
-const TOTAL = 375812000, INVESTOR = 298812000, PENGELOLA = 77000000;
+const TOTAL = 375812000, INVESTOR = 278812000, PENGELOLA = 97000000;   // komposisi modal sesuai kesepakatan 21 Okt 2026
 
 const POS = [
  {id:"gh_mat", nm:"Pengadaan Material Greenhouse", pagu:120555000, s:3, e:8 },
@@ -243,7 +243,7 @@ const POS = [
  {id:"operasi",nm:"Tenaga Kerja & Operasional",    pagu:47840000,  s:9, e:24},
 ];
 POS.forEach(p => p.bobot = p.pagu / TOTAL);
-const SUMBER = ["Investor","Pengelola"];
+const SUMBER = ["Investor","Pengelola","Investor (di luar RAB)"];   // u=2: dana khusus di luar RAB, tidak dihitung ke pagu RAB
 const KAT = ["Material GH","Konstruksi GH","Sarana & Media","Penanaman","Nutrisi","Operasional","Di luar RAB"];
 
 const PATOKAN = {
@@ -255,8 +255,10 @@ const PATOKAN = {
  operasi:[[0,"Belum ada tenaga tetap"],[20,"Tenaga ahli mulai bekerja"],[40,"2 pegawai kebun aktif"],[60,"Operasional bulan 2 jalan"],[80,"Operasional bulan 3 jalan"],[100,"Kebun beroperasi penuh"]],
 };
 
-const MGG=[3,4,5,6,7,8,9,10,11,12,16,20,24];
-const RENC_INV=[48430000,0,24200000,47650000,74400000,1875000,12500000,12500000,0,26377000,16960000,16960000,16960000];
+/* Jadwal setoran investor (porsi RAB). Diperbarui 15/12/2026: s.d. M13 sesuai setoran yang sudah masuk,
+   lalu operasional pra-panen Rp 11.960.000 per bulan (Desember, Januari, Februari). */
+const MGG=[13,20,24,28];
+const RENC_INV=[261235000,11960000,11960000,11960000];
 const AKHIR=24;
 
 const DEMO=[
@@ -289,7 +291,8 @@ function render(raw){
 
   const setoran   = S.filter(e=>(e.u||0)===0).reduce((a,e)=>a+(e.v||0),0);  // porsi investor
   const modalPng  = S.filter(e=>e.u===1).reduce((a,e)=>a+(e.v||0),0);        // porsi pengelola
-  const masuk     = setoran+modalPng;
+  const luarInv   = S.filter(e=>e.u===2).reduce((a,e)=>a+(e.v||0),0);        // investor, dana khusus di luar RAB
+  const masuk     = setoran+modalPng+luarInv;
   const realisasi = M.reduce((a,e)=>a+(e.v||0),0);
   const sisa      = masuk-realisasi;
   const luarArr   = M.filter(e=>e.c===6);
@@ -328,10 +331,14 @@ function render(raw){
       <div class="n">dari total kebutuhan modal ${jt(TOTAL)} jt</div>
       <div class="stack">
         <i style="width:${clamp(setoran/TOTAL*100,0,100)}%;background:var(--uv)"></i>
-        <i style="width:${clamp(modalPng/TOTAL*100,0,100)}%;background:var(--bambu)"></i></div>
+        <i style="width:${clamp(modalPng/TOTAL*100,0,100)}%;background:var(--bambu)"></i>
+        <i style="width:${clamp(luarInv/TOTAL*100,0,100)}%;background:var(--mawar)"></i></div>
       <div class="rinci">
         ${baris("var(--uv)","Investor",setoran,INVESTOR)}
         ${baris("var(--bambu)","Pengelola",modalPng,PENGELOLA)}
+        ${luarInv>0?`<div class="r"><span class="dot" style="background:var(--mawar)"></span>
+          <span class="who">Investor &mdash; di luar RAB</span><span class="amt">${jt(luarInv)} jt</span>
+          <span class="of">dana khusus</span></div>`:``}
       </div>
     </div></div>`;
 
@@ -347,7 +354,7 @@ function render(raw){
       <div class="d">M${ber.m} &middot; ${tglPjg(tgWk(ber.m))}</div>
       ${kurang?`<div class="sub2">Sisa termin &mdash; dari ${jt(ber.penuh)} jt, sebagian sudah tertutup</div>`:``}
       </div>
-      <div class="a">${jt(ber.v)} jt</div></div>`;
+      <div class="a">Rp ${num(ber.v)}</div></div>`;
   } else if(setoran>=INVESTOR-TOL){
     h+=`<div class="next"><div><div class="l">Setoran</div>
       <div class="d">Seluruh pagu sudah disetor penuh</div></div>
@@ -379,7 +386,7 @@ function render(raw){
     ? alur.map(e=>{
         const kat = e.masuk ? "Setoran "+(SUMBER[e.u||0]||"Investor").toLowerCase()
                             : (KAT[e.c]||"Tanpa kategori");
-        const cls = e.masuk ? (e.u===1?"png":"in") : (e.c===6 ? "out" : "");
+        const cls = e.masuk ? (e.u===1?"png":(e.u===2?"out":"in")) : (e.c===6 ? "out" : "");
         return `<div class="mrow">
           <div class="when">${tglPdk(e.t)}<br>${new Date(e.t).getFullYear()}</div>
           <div class="mid"><div class="desc">${esc(e.d)||"—"}</div>
