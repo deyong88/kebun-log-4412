@@ -6,14 +6,14 @@
 ,{"x":"s","t":"2026-09-04","v":15000000,"u":1,"d":"Pencairan alokasi ketiga"}
 ,{"x":"s","t":"2026-09-15","v":74400000,"u":0,"d":"Pencairan alokasi ketiga"}
 ,{"x":"s","t":"2026-10-02","v":14400000,"u":0,"d":"Pencairan alokasi keempat"}
-,{"x":"s","t":"2026-10-08","v":25000000,"u":0,"d":"Pencairan alokasi di luar RAB"}
+,{"x":"s","t":"2026-10-08","v":25000000,"u":2,"d":"Pencairan alokasi di luar RAB"}
 ,{"x":"s","t":"2026-10-08","v":15000000,"u":1,"d":"Pencairan alokasi keempat"}
 ,{"x":"s","t":"2026-10-17","v":13900000,"u":0,"d":"Pencairan alokasi kelima"}
 ,{"x":"s","t":"2026-10-21","v":16133000,"u":0,"d":"Pencairan alokasi keenam"}
 ,{"x":"s","t":"2026-10-29","v":22122000,"u":0,"d":"Pencairan alokasi ketujuh (Sarana & Media + Operasional November)"}
 ,{"x":"s","t":"2026-11-23","v":24000000,"u":1,"d":"Pencairan alokasi kelima"}
-,{"x":"s","t":"2026-11-23","v":6545000,"u":0,"d":"Dana perbaikan GH (di luar RAB)"}
-,{"x":"s","t":"2026-10-29","v":1300000,"u":0,"d":"Setoran di luar RAB (kelebihan setoran 29/10)"}
+,{"x":"s","t":"2026-11-23","v":6545000,"u":2,"d":"Dana perbaikan GH (di luar RAB)"}
+,{"x":"s","t":"2026-10-29","v":1300000,"u":2,"d":"Setoran di luar RAB (kelebihan setoran 29/10)"}
 ,{"x":"s","t":"2026-12-08","v":5000000,"u":1,"d":"Setor pelunasan bibit mawar tambahan"}
 ,{"x":"m","t":"2026-08-12","v":20000000,"c":1,"d":"Termin pertama pembuatan GH"}
 ,{"x":"m","t":"2026-08-12","v":20000000,"c":0,"d":"Termin pertama material GH (Bambu)"}
